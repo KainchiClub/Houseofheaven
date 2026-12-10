@@ -72,7 +72,7 @@
     }
     .theme-muted { color: var(--text-muted); }
 
-    /* Smart Auto-Hide Header (Completely hides on downward scroll) */
+    /* Smart Auto-Hide Header */
     #hotel-header {
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
@@ -94,10 +94,10 @@
     ::-webkit-scrollbar-thumb { background: #C98A4B; border-radius: 3px; }
   </style>
 </head>
-<body class="antialiased selection:bg-copper selection:text-white pb-14 md:pb-0">
+<body class="antialiased selection:bg-copper selection:text-white pb-16 md:pb-0">
 
-  <!-- SMART AUTO-HIDE TOP BAR (Hides on scroll down, returns on scroll up) -->
-  <header id="hotel-header" class="fixed top-0 inset-x-0 z-50 glass-emerald text-ivory">
+  <!-- SMART AUTO-HIDE TOP BAR -->
+  <header id="hotel-header" class="fixed top-0 inset-x-0 z-40 glass-emerald text-ivory">
     <div class="max-w-6xl mx-auto px-6 py-3.5 flex items-center justify-between">
       <a href="#home" class="flex items-center gap-2.5">
         <span class="w-2.5 h-2.5 rounded-full bg-copper inline-block"></span>
@@ -105,10 +105,10 @@
       </a>
 
       <div class="hidden lg:flex items-center gap-7 text-xs tracking-[0.18em] uppercase text-ivory/85">
-        <a href="#location" class="hover:text-copper transition">Location & Map</a>
         <a href="#rooms" class="hover:text-copper transition">Rooms (₹1,599+)</a>
-        <a href="#banquets" class="hover:text-copper transition">Banquets</a>
+        <a href="#banquets" class="hover:text-copper transition">Banquets & Dining</a>
         <a href="#tour360" class="hover:text-copper transition">360° Tour</a>
+        <a href="#location" class="hover:text-copper transition">Location & Map</a>
       </div>
 
       <div class="flex items-center gap-2.5">
@@ -122,11 +122,56 @@
     </div>
   </header>
 
-  <!-- 1. NEW EDITORIAL SPLIT-SCREEN HERO (Distinct from standard full-bleed templates) -->
+  <!-- PERSISTENT FLOATING QUICK-CONNECT TOGGLE (Always visible at same screen position) -->
+  <div class="fixed right-4 bottom-20 md:bottom-6 z-50 flex flex-col items-end">
+    <!-- Expandable Quick Drawer -->
+    <div id="quick-hub-panel" class="hidden mb-3 w-72 sm:w-80 theme-card rounded-2xl p-5 shadow-2xl border border-copper/40">
+      <div class="flex items-center justify-between pb-3 border-b border-copper/20">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold block">Instant Concierge</span>
+          <h4 class="font-serif text-lg">House of Heavens</h4>
+        </div>
+        <button onclick="toggleQuickHub()" class="text-xs theme-muted hover:text-copper px-2 py-1 cursor-pointer">✕</button>
+      </div>
+
+      <div class="mt-3.5 space-y-2.5 text-xs">
+        <button onclick="quickSelectRoom('Direct Room / Banquet Inquiry via Quick Hub')" class="w-full bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium cursor-pointer">
+          <span>💬 WhatsApp Booking Desk</span>
+          <span>→</span>
+        </button>
+
+        <a href="tel:+919999999999" class="w-full theme-surface hover:border-copper transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium border border-copper/25">
+          <span>📞 Call Front Desk</span>
+          <span class="text-[11px] text-copper">24×7</span>
+        </a>
+
+        <a href="#location" onclick="toggleQuickHub()" class="w-full theme-surface hover:border-copper transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium border border-copper/25">
+          <span>📍 Google Maps Location</span>
+          <span class="text-[11px] text-copper">Purnia</span>
+        </a>
+
+        <a href="#estimator" onclick="toggleQuickHub()" class="w-full theme-surface hover:border-copper transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium border border-copper/25">
+          <span>🧮 Tariff & Event Calculator</span>
+          <span class="text-[11px] text-copper">₹1,599+</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Fixed Toggle Pill Button -->
+    <button
+      id="quick-hub-toggle"
+      onclick="toggleQuickHub()"
+      class="glass-emerald text-ivory hover:border-copper px-4 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer border border-copper/50"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-copper animate-pulse"></span>
+      <span>Quick Connect</span>
+    </button>
+  </div>
+
+  <!-- 1. SPLIT-SCREEN HERO -->
   <section id="home" class="pt-24 pb-14 md:pt-28 md:pb-20">
     <div class="max-w-6xl mx-auto px-6">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <!-- Left Column: Hospitality Pitch & Instant Booking Card -->
         <div class="lg:col-span-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-card mb-5">
             <span class="w-2 h-2 rounded-full bg-copper"></span>
@@ -137,7 +182,7 @@
             A Calm, Boutique Stay & Banquet Destination.
           </h1>
           <p class="theme-muted mt-4 text-sm md:text-base leading-relaxed">
-            Experience clean AC rooms, warm family hospitality, and pillarless celebration halls—with zero third-party commission when you reserve directly.
+            Explore our rooms, interior spaces, dining, and banquet halls—click any room or space to inspect its interior gallery and full amenities.
           </p>
 
           <!-- Compact Booking Card -->
@@ -180,9 +225,8 @@
           </div>
         </div>
 
-        <!-- Right Column: Framed Architectural Visual + Quick Stats -->
         <div class="lg:col-span-6">
-          <div class="relative rounded-3xl overflow-hidden shadow-2xl h-[420px] md:h-[520px]">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] md:aspect-[16/13]">
             <img
               id="hero-img"
               src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85"
@@ -192,9 +236,9 @@
             <div class="absolute bottom-4 left-4 right-4 glass-emerald text-ivory rounded-2xl p-4 flex items-center justify-between">
               <div>
                 <span class="text-[10px] uppercase tracking-[0.2em] text-copper block">Web-Direct Privilege</span>
-                <span class="text-xs font-medium">Complimentary Early Check-in & Assured Best Rate</span>
+                <span class="text-xs font-medium">Click any room below to open its full interior & details</span>
               </div>
-              <a href="#tour360" class="text-xs text-copper underline whitespace-nowrap ml-3">360° Preview →</a>
+              <a href="#rooms" class="text-xs text-copper underline whitespace-nowrap ml-3">Explore Rooms ↓</a>
             </div>
           </div>
         </div>
@@ -202,61 +246,12 @@
     </div>
   </section>
 
-  <!-- 2. GOOGLE MAPS LOCATOR & SMART WALK-IN GUARD (Placed right below Hero) -->
-  <section id="location" class="py-16 theme-surface border-y border-copper/15">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-5">
-          <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Prime Purnia Connectivity</span>
-          <h2 class="font-serif text-3xl md:text-4xl mt-1">Easy to Locate, Smooth to Reserve</h2>
-          <p class="theme-muted text-xs md:text-sm mt-3 leading-relaxed">
-            Located near the NH-31 corridor with quick connectivity to Line Bazar Medical Hub (8 mins), Purnia Junction (10 mins), and Bus Stand (7 mins).
-          </p>
-
-          <!-- Smart Walk-in Guard Note: Encourages booking online first rather than unannounced walk-in -->
-          <div class="mt-5 theme-card p-4 rounded-xl border-l-4 border-l-copper">
-            <p class="text-xs font-semibold">Prior Reservation Recommended</p>
-            <p class="theme-muted text-[11px] mt-1 leading-relaxed">
-              To ensure guaranteed room readiness and web-exclusive rates (up to 15% lower than walk-in desk tariff), lock your room on WhatsApp before arrival.
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2.5">
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Purnia+Bihar+NH+31"
-                target="_blank"
-                rel="noopener"
-                class="bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition px-4 py-2 rounded-lg text-[11px] uppercase tracking-[0.14em] font-semibold"
-              >
-                📍 Open in Google Maps
-              </a>
-              <button onclick="quickSelectRoom('Lock Web-Only Discount Rate Before Arrival')" class="border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition px-4 py-2 rounded-lg text-[11px] uppercase tracking-[0.14em] font-semibold cursor-pointer">
-                Lock Web Tariff
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Interactive Google Map Embed -->
-        <div class="lg:col-span-7">
-          <div class="rounded-2xl overflow-hidden shadow-xl border border-copper/30 h-[300px] md:h-[340px]">
-            <iframe
-              title="House of Heavens Location Map"
-              src="https://www.google.com/maps?q=Purnia,Bihar&output=embed"
-              class="w-full h-full border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. ROOMS & DIRECT TARIFF (₹1,599 STARTING) -->
-  <section id="rooms" class="py-24">
+  <!-- 2. ROOMS & DIRECT TARIFF (Click any room to open Interior Detail Modal) -->
+  <section id="rooms" class="py-20 theme-surface border-t border-copper/15">
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
-          <p class="text-copper text-xs tracking-[0.26em] uppercase mb-2">Clean, Comfortable & Affordable</p>
+          <p class="text-copper text-xs tracking-[0.26em] uppercase mb-2">Click Any Room to Inspect Interior</p>
           <h2 class="font-serif text-4xl md:text-5xl">Rooms & Direct Tariff</h2>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -267,8 +262,8 @@
 
       <div class="grid md:grid-cols-3 gap-8">
         <!-- Room 1: ₹1,599 -->
-        <div class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1">
-          <div class="h-60 overflow-hidden relative">
+        <div onclick="openSpaceModal('standard')" class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 cursor-pointer">
+          <div class="aspect-[16/10] overflow-hidden relative">
             <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85" alt="Standard Comfort Room" class="w-full h-full object-cover" />
             <span class="absolute top-3 right-3 bg-emeraldDeep/95 text-ivory text-xs font-semibold px-3.5 py-1 rounded-full">₹1,599 / night</span>
           </div>
@@ -278,15 +273,16 @@
             <p class="theme-muted text-xs mt-2 leading-relaxed">
               Cozy AC room with queen/king bed, clean attached washroom, 24×7 hot water, free Wi-Fi, and LED TV.
             </p>
-            <button onclick="quickSelectRoom('Standard Comfort Room (₹1,599/night)')" class="mt-5 w-full border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition py-2.5 rounded-xl text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
-              Book at ₹1,599 →
-            </button>
+            <div class="mt-5 flex items-center justify-between pt-3 border-t border-copper/15">
+              <span class="text-xs font-semibold text-copper">View Interior & 5 Photos →</span>
+              <span class="text-[11px] theme-muted">Tap to open</span>
+            </div>
           </div>
         </div>
 
-        <!-- Room 2: Normal Deluxe Room ₹2,499 -->
-        <div class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1">
-          <div class="h-60 overflow-hidden relative">
+        <!-- Room 2: Deluxe Family Room ₹2,499 -->
+        <div onclick="openSpaceModal('deluxe')" class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 cursor-pointer">
+          <div class="aspect-[16/10] overflow-hidden relative">
             <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85" alt="Deluxe Family Room" class="w-full h-full object-cover" />
             <span class="absolute top-3 right-3 bg-copper text-emeraldDeep text-xs font-semibold px-3.5 py-1 rounded-full">₹2,499 / night</span>
           </div>
@@ -296,15 +292,16 @@
             <p class="theme-muted text-xs mt-2 leading-relaxed">
               Spacious AC room with extra seating sofa, tea/coffee kettle, wardrobe, and complimentary morning breakfast for two.
             </p>
-            <button onclick="quickSelectRoom('Deluxe Family Room (₹2,499/night)')" class="mt-5 w-full bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition py-2.5 rounded-xl text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
-              Book at ₹2,499 →
-            </button>
+            <div class="mt-5 flex items-center justify-between pt-3 border-t border-copper/15">
+              <span class="text-xs font-semibold text-copper">View Interior & 5 Photos →</span>
+              <span class="text-[11px] theme-muted">Tap to open</span>
+            </div>
           </div>
         </div>
 
         <!-- Room 3: Royal Celebration Room ₹3,999 -->
-        <div class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1">
-          <div class="h-60 overflow-hidden relative">
+        <div onclick="openSpaceModal('royal')" class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 cursor-pointer">
+          <div class="aspect-[16/10] overflow-hidden relative">
             <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85" alt="Royal Celebration Room" class="w-full h-full object-cover" />
             <span class="absolute top-3 right-3 bg-emeraldDeep/95 text-ivory text-xs font-semibold px-3.5 py-1 rounded-full">₹3,999 / night</span>
           </div>
@@ -314,21 +311,23 @@
             <p class="theme-muted text-xs mt-2 leading-relaxed">
               Extra-large corner room with lounge seating, modern bath fittings, room service, and priority check-in.
             </p>
-            <button onclick="quickSelectRoom('Royal Celebration Room (₹3,999/night)')" class="mt-5 w-full border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition py-2.5 rounded-xl text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
-              Book at ₹3,999 →
-            </button>
+            <div class="mt-5 flex items-center justify-between pt-3 border-t border-copper/15">
+              <span class="text-xs font-semibold text-copper">View Interior & 5 Photos →</span>
+              <span class="text-[11px] theme-muted">Tap to open</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. BANQUETS & INSTANT STAY/EVENT ESTIMATOR -->
-  <section id="banquets" class="py-24 theme-surface">
+  <!-- 3. BANQUETS, DINING & STAY CALCULATOR -->
+  <section id="banquets" class="py-24">
     <div class="max-w-6xl mx-auto px-6">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div class="rounded-3xl overflow-hidden shadow-2xl h-[400px]">
-          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85" alt="House of Heavens Banquet Hall" class="w-full h-full object-cover" />
+        <div onclick="openSpaceModal('banquet')" class="rounded-3xl overflow-hidden shadow-2xl aspect-[16/11] cursor-pointer group relative">
+          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85" alt="House of Heavens Banquet Hall" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute bottom-4 left-4 glass-emerald text-ivory text-xs px-4 py-2 rounded-full">Click to Inspect Banquet Hall Interior →</span>
         </div>
 
         <div>
@@ -353,9 +352,36 @@
             </div>
           </div>
 
-          <button onclick="quickSelectRoom('Banquet / Marriage Hall & Bulk Room Package Inquiry')" class="bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold cursor-pointer">
-            Get Wedding / Event Package
-          </button>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="openSpaceModal('banquet')" class="bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
+              Inspect Banquet Interior
+            </button>
+            <button onclick="quickSelectRoom('Banquet / Marriage Hall & Bulk Room Package Inquiry')" class="border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
+              Get Event Quote
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dining Space Card (Clickable for full interior gallery & details) -->
+      <div id="dining" onclick="openSpaceModal('dining')" class="mt-20 theme-card rounded-3xl p-7 md:p-10 grid md:grid-cols-12 gap-8 items-center cursor-pointer hover:border-copper/50">
+        <div class="md:col-span-7">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Dining Space • Click for Interior & Menu Details</span>
+          <h3 class="font-serif text-3xl md:text-4xl mt-1">Saffron & Sage Kitchen</h3>
+          <p class="theme-muted text-sm mt-3 leading-relaxed">
+            Enjoy family dining, North Indian specials, and evening refreshments in a calm, well-lit dining space. Click to view dining interior angles, seating layout, and table/takeaway options.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3" onclick="event.stopPropagation()">
+            <button onclick="openSpaceModal('dining')" class="bg-copper text-emeraldDeep px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer">
+              View Dining Interior →
+            </button>
+            <button onclick="quickSelectRoom('Table Reservation at Saffron & Sage Kitchen')" class="border border-copper text-copper px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer">
+              Reserve Table
+            </button>
+          </div>
+        </div>
+        <div class="md:col-span-5 aspect-[16/10] rounded-2xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85" alt="Saffron and Sage Dining Space" class="w-full h-full object-cover" />
         </div>
       </div>
 
@@ -409,8 +435,8 @@
     </div>
   </section>
 
-  <!-- 5. 360° VIRTUAL TOUR (Placed at bottom as an immersive closer) -->
-  <section id="tour360" class="py-24">
+  <!-- 4. 360° VIRTUAL TOUR -->
+  <section id="tour360" class="py-20 theme-surface border-t border-copper/15">
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
@@ -425,7 +451,54 @@
       </div>
 
       <div class="rounded-2xl overflow-hidden border-2 border-copper/40 shadow-2xl">
-        <div id="hotel-pano" class="w-full h-[420px] md:h-[520px]"></div>
+        <div id="hotel-pano" class="w-full aspect-[16/10] max-h-[520px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GOOGLE MAPS LOCATOR (Placed lower down so rooms & services come first) -->
+  <section id="location" class="py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Prime Purnia Connectivity</span>
+          <h2 class="font-serif text-3xl md:text-4xl mt-1">Location & Directions</h2>
+          <p class="theme-muted text-xs md:text-sm mt-3 leading-relaxed">
+            Conveniently located near the NH-31 corridor with quick access to Line Bazar Medical Hub (8 mins), Purnia Junction (10 mins), and Bus Stand (7 mins).
+          </p>
+
+          <div class="mt-5 theme-card p-4 rounded-xl border-l-4 border-l-copper">
+            <p class="text-xs font-semibold">Prior Reservation Recommended</p>
+            <p class="theme-muted text-[11px] mt-1 leading-relaxed">
+              Lock your room or event slot on WhatsApp first for guaranteed room readiness and best direct tariff.
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2.5">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Purnia+Bihar+NH+31"
+                target="_blank"
+                rel="noopener"
+                class="bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition px-4 py-2 rounded-lg text-[11px] uppercase tracking-[0.14em] font-semibold"
+              >
+                📍 Open Google Maps
+              </a>
+              <button onclick="quickSelectRoom('Lock Web-Only Discount Rate Before Arrival')" class="border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition px-4 py-2 rounded-lg text-[11px] uppercase tracking-[0.14em] font-semibold cursor-pointer">
+                Lock Web Tariff
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden shadow-xl border border-copper/30 aspect-[16/10]">
+            <iframe
+              title="House of Heavens Location Map"
+              src="https://www.google.com/maps?q=Purnia,Bihar&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -438,24 +511,224 @@
         <p class="text-xs text-ivory/75 mt-2">Near NH-31, Purnia, Bihar • 24×7 Reception & Banquet Desk</p>
       </div>
       <div class="flex flex-wrap gap-4 text-xs uppercase tracking-[0.15em]">
-        <a href="#location" class="hover:text-copper">Google Map</a>
         <a href="#rooms" class="hover:text-copper">Rooms (₹1,599+)</a>
-        <a href="#banquets" class="hover:text-copper">Banquets</a>
+        <a href="#banquets" class="hover:text-copper">Banquets & Dining</a>
+        <a href="#location" class="hover:text-copper">Google Map</a>
         <button onclick="sendWhatsAppBooking()" class="text-copper underline cursor-pointer">WhatsApp Desk</button>
       </div>
     </div>
   </footer>
 
   <!-- MOBILE QUICK ACTION BAR -->
-  <div class="fixed bottom-0 inset-x-0 z-50 md:hidden grid grid-cols-2 bg-emeraldDeep border-t border-copper/40 text-xs uppercase tracking-[0.14em] font-semibold">
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden grid grid-cols-2 bg-emeraldDeep border-t border-copper/40 text-xs uppercase tracking-[0.14em] font-semibold">
     <a href="tel:+919999999999" class="py-3.5 text-center text-ivory border-r border-copper/25">📞 Call Reception</a>
     <button onclick="sendWhatsAppBooking()" class="py-3.5 text-center bg-copper text-emeraldDeep cursor-pointer">💬 WhatsApp Book</button>
   </div>
 
+  <!-- ROOM / SPACE INTERIOR DETAIL MODAL (Opens when any Room, Banquet, or Dining is clicked) -->
+  <div id="space-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="theme-card rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-copper/40 my-8">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-copper/20">
+        <div>
+          <span id="modal-tag" class="text-[10px] uppercase tracking-[0.22em] text-copper font-semibold">Interior & Specifications</span>
+          <h3 id="modal-title" class="font-serif text-2xl md:text-3xl">Room Title</h3>
+        </div>
+        <button onclick="closeSpaceModal()" class="px-3.5 py-1.5 rounded-full border border-copper/40 text-xs uppercase tracking-wider hover:bg-copper hover:text-emeraldDeep transition cursor-pointer">
+          Close ✕
+        </button>
+      </div>
+
+      <div class="p-6 grid md:grid-cols-12 gap-6 items-start">
+        <!-- Multi-Photo Gallery (Same aspect-[16/10] ratio as cards) -->
+        <div class="md:col-span-7">
+          <div class="aspect-[16/10] rounded-2xl overflow-hidden shadow-lg bg-emeraldDeep">
+            <img id="modal-main-img" src="" alt="Interior View" class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Thumbnail Strip (Easy to edit later in SPACE_DETAILS array) -->
+          <div id="modal-thumbs" class="mt-3 grid grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Interior Details & Facilities -->
+        <div class="md:col-span-5 flex flex-col justify-between h-full">
+          <div>
+            <div id="modal-price" class="font-serif text-2xl text-copper font-semibold">₹1,599 / night</div>
+            <p id="modal-desc" class="theme-muted text-xs md:text-sm mt-2 leading-relaxed"></p>
+
+            <h4 class="text-xs uppercase tracking-[0.2em] text-copper font-semibold mt-5 mb-2.5">Interior & Key Facilities</h4>
+            <ul id="modal-features" class="space-y-2 text-xs"></ul>
+          </div>
+
+          <button id="modal-book-btn" class="mt-6 w-full bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition py-3.5 rounded-xl text-xs uppercase tracking-[0.18em] font-semibold cursor-pointer">
+            Book / Inquire on WhatsApp →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
   <script>
     const HOTEL_WHATSAPP = "919999999999";
 
-    // Auto-Hide Top Bar on Scroll Down, Show on Scroll Up
+    // =========================================================================
+    // EASY EDITABLE DATA FOR ALL ROOMS, DINING & BANQUET INTERIORS
+    // Later, simply replace any image URL or text below and commit to GitHub.
+    // =========================================================================
+    const SPACE_DETAILS = {
+      standard: {
+        tag: "Room Interior • Category 01",
+        title: "Standard Comfort Room",
+        price: "₹1,599 / night",
+        desc: "Designed for business travelers, medical representatives, and solo/couple stays with clean bedding, calm lighting, and essential comforts.",
+        photos: [
+          "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
+        ],
+        features: [
+          "✓ Split AC & 24×7 Power Backup",
+          "✓ Queen / King Bed with Fresh Linen",
+          "✓ Clean Attached Bath & Hot Water",
+          "✓ High-Speed Wi-Fi & Work Desk",
+          "✓ Complimentary Bottled Water & Tea Kit"
+        ]
+      },
+      deluxe: {
+        tag: "Room Interior • Category 02",
+        title: "Deluxe Family Room",
+        price: "₹2,499 / night",
+        desc: "Spacious room tailored for families and longer stays, featuring extra seating, wardrobe space, and complimentary morning breakfast.",
+        photos: [
+          "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85"
+        ],
+        features: [
+          "✓ Complimentary Breakfast for Two",
+          "✓ Extra Sofa / Lounge Seating Area",
+          "✓ Electric Kettle, Tea/Coffee & Wardrobe",
+          "✓ Full-Length Mirror & Warm Cove Lighting",
+          "✓ Priority Room Service & Parking"
+        ]
+      },
+      royal: {
+        tag: "Room Interior • Category 03",
+        title: "Royal Celebration Room",
+        price: "₹3,999 / night",
+        desc: "Our largest room option with generous floor space, refined interior finishes, and comfort suited for wedding guests or VIP families.",
+        photos: [
+          "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85"
+        ],
+        features: [
+          "✓ Extra-Spacious Corner Layout",
+          "✓ Dedicated Seating & Dressing Space",
+          "✓ Upgraded Bath Amenities & Linen",
+          "✓ Early Check-In / Late Check-Out (Subject to Availability)",
+          "✓ Direct Concierge Assistance"
+        ]
+      },
+      banquet: {
+        tag: "Events & Celebrations Interior",
+        title: "The Celestial Banquet Hall",
+        price: "Custom Event Package",
+        desc: "Spacious interior setup for weddings, ring ceremonies, receptions, birthday parties, and corporate/medical gatherings up to 400+ guests.",
+        photos: [
+          "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
+          "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
+        ],
+        features: [
+          "✓ Capacity for 50 to 400+ Guests",
+          "✓ Flexible Stage, Dining & Buffet Layout",
+          "✓ Full Air-Conditioning & Generator Backup",
+          "✓ Custom Veg & Non-Veg Catering Options",
+          "✓ Convenient Room Block Booking for Guests"
+        ]
+      },
+      dining: {
+        tag: "Dining Space Interior",
+        title: "Saffron & Sage Kitchen",
+        price: "Dine-In • Takeaway • Party Boxes",
+        desc: "Warm and inviting dining interior crafted for relaxed family meals, group dinners, and quick takeaway orders.",
+        photos: [
+          "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
+          "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85",
+          "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85"
+        ],
+        features: [
+          "✓ Comfortable Table & Family Booth Seating",
+          "✓ Freshly Prepared Meals & Beverages",
+          "✓ Fast Self-Pickup / Takeaway Counter",
+          "✓ Bulk Lunch / Dinner Boxes for Groups",
+          "✓ Clean, Hygienic Kitchen & Service"
+        ]
+      }
+    };
+
+    // Open Interior Modal
+    function openSpaceModal(key) {
+      const data = SPACE_DETAILS[key];
+      if (!data) return;
+
+      document.getElementById("modal-tag").textContent = data.tag;
+      document.getElementById("modal-title").textContent = data.title;
+      document.getElementById("modal-price").textContent = data.price;
+      document.getElementById("modal-desc").textContent = data.desc;
+
+      const mainImg = document.getElementById("modal-main-img");
+      mainImg.src = data.photos[0];
+      mainImg.alt = data.title;
+
+      const thumbsWrap = document.getElementById("modal-thumbs");
+      thumbsWrap.innerHTML = "";
+      data.photos.forEach((url, idx) => {
+        const thumbBtn = document.createElement("button");
+        thumbBtn.type = "button";
+        thumbBtn.className = `aspect-[16/10] rounded-lg overflow-hidden border-2 cursor-pointer ${idx === 0 ? 'border-copper' : 'border-transparent opacity-75 hover:opacity-100'}`;
+        thumbBtn.innerHTML = `<img src="${url}" alt="${data.title} view ${idx + 1}" class="w-full h-full object-cover" />`;
+        thumbBtn.onclick = () => {
+          mainImg.src = url;
+          thumbsWrap.querySelectorAll("button").forEach(b => b.classList.remove("border-copper"));
+          thumbsWrap.querySelectorAll("button").forEach(b => b.classList.add("border-transparent", "opacity-75"));
+          thumbBtn.classList.add("border-copper");
+          thumbBtn.classList.remove("border-transparent", "opacity-75");
+        };
+        thumbsWrap.appendChild(thumbBtn);
+      });
+
+      const listEl = document.getElementById("modal-features");
+      listEl.innerHTML = "";
+      data.features.forEach(item => {
+        const li = document.createElement("li");
+        li.className = "theme-surface px-3 py-2 rounded-lg font-medium";
+        li.textContent = item;
+        listEl.appendChild(li);
+      });
+
+      const bookBtn = document.getElementById("modal-book-btn");
+      bookBtn.onclick = () => quickSelectRoom(`${data.title} (${data.price})`);
+
+      document.getElementById("space-modal").classList.remove("hidden");
+    }
+
+    function closeSpaceModal() {
+      document.getElementById("space-modal").classList.add("hidden");
+    }
+
+    // Floating Quick Connect Toggle
+    function toggleQuickHub() {
+      document.getElementById("quick-hub-panel").classList.toggle("hidden");
+    }
+
+    // Auto-Hide Header on Scroll Down
     let lastY = window.scrollY;
     const navEl = document.getElementById("hotel-header");
     window.addEventListener("scroll", () => {
@@ -518,7 +791,7 @@
     }
     window.addEventListener("DOMContentLoaded", () => initHotelPano("lobby"));
 
-    // Instant Stay & Banquet Calculator
+    // Instant Stay & Event Calculator
     function updateHotelCalc() {
       const rooms = parseInt(document.getElementById("calc-rooms").value, 10);
       const nights = parseInt(document.getElementById("calc-nights").value, 10);
