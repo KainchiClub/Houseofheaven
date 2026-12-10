@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOUSE OF HEAVENS | Boutique Hotel & Grand Banquets, Purnia</title>
+  <title>HOUSE OF HEAVENS | Boutique Hotel & Grand Banquets</title>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,7 +94,7 @@
     ::-webkit-scrollbar-thumb { background: #C98A4B; border-radius: 3px; }
   </style>
 </head>
-<body class="antialiased selection:bg-copper selection:text-white pb-16 md:pb-0">
+<body class="antialiased selection:bg-copper selection:text-white">
 
   <!-- SMART AUTO-HIDE TOP BAR -->
   <header id="hotel-header" class="fixed top-0 inset-x-0 z-40 glass-emerald text-ivory">
@@ -123,41 +123,39 @@
   </header>
 
   <!-- PERSISTENT FLOATING QUICK-CONNECT TOGGLE (Always visible at same screen position) -->
-  <div class="fixed right-4 bottom-20 md:bottom-6 z-50 flex flex-col items-end">
-    <!-- Expandable Quick Drawer -->
+  <div class="fixed right-4 bottom-5 md:bottom-6 z-50 flex flex-col items-end">
     <div id="quick-hub-panel" class="hidden mb-3 w-72 sm:w-80 theme-card rounded-2xl p-5 shadow-2xl border border-copper/40">
       <div class="flex items-center justify-between pb-3 border-b border-copper/20">
         <div>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold block">Instant Concierge</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold block">Direct Desk</span>
           <h4 class="font-serif text-lg">House of Heavens</h4>
         </div>
         <button onclick="toggleQuickHub()" class="text-xs theme-muted hover:text-copper px-2 py-1 cursor-pointer">✕</button>
       </div>
 
       <div class="mt-3.5 space-y-2.5 text-xs">
-        <button onclick="quickSelectRoom('Direct Room / Banquet Inquiry via Quick Hub')" class="w-full bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium cursor-pointer">
+        <button onclick="quickSelectRoom('Direct Room / Banquet Inquiry (20% Commission-Free Rate)')" class="w-full bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium cursor-pointer">
           <span>💬 WhatsApp Booking Desk</span>
           <span>→</span>
         </button>
 
-        <a href="tel:+919999999999" class="w-full theme-surface hover:border-copper transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium border border-copper/25">
-          <span>📞 Call Front Desk</span>
-          <span class="text-[11px] text-copper">24×7</span>
+        <a href="#banquets" onclick="toggleQuickHub()" class="w-full theme-surface hover:border-copper transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium border border-copper/25">
+          <span>🎉 Banquet & Event Date Check</span>
+          <span class="text-[11px] text-copper">Dates</span>
         </a>
 
         <a href="#location" onclick="toggleQuickHub()" class="w-full theme-surface hover:border-copper transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium border border-copper/25">
           <span>📍 Google Maps Location</span>
-          <span class="text-[11px] text-copper">Purnia</span>
+          <span class="text-[11px] text-copper">Map</span>
         </a>
 
         <a href="#estimator" onclick="toggleQuickHub()" class="w-full theme-surface hover:border-copper transition py-2.5 px-4 rounded-xl flex items-center justify-between font-medium border border-copper/25">
-          <span>🧮 Tariff & Event Calculator</span>
+          <span>🧮 Stay & Event Calculator</span>
           <span class="text-[11px] text-copper">₹1,599+</span>
         </a>
       </div>
     </div>
 
-    <!-- Fixed Toggle Pill Button -->
     <button
       id="quick-hub-toggle"
       onclick="toggleQuickHub()"
@@ -169,20 +167,20 @@
   </div>
 
   <!-- 1. SPLIT-SCREEN HERO -->
-  <section id="home" class="pt-24 pb-14 md:pt-28 md:pb-20">
+  <section id="home" class="pt-24 pb-12 md:pt-28 md:pb-16">
     <div class="max-w-6xl mx-auto px-6">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-6">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-card mb-5">
             <span class="w-2 h-2 rounded-full bg-copper"></span>
-            <span class="text-[11px] tracking-[0.2em] uppercase text-copper font-semibold">Purnia • Rooms From ₹1,599/Night</span>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-copper font-semibold">Save 20% Direct vs Portals • Rooms From ₹1,599</span>
           </div>
 
           <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.08]">
             A Calm, Boutique Stay & Banquet Destination.
           </h1>
           <p class="theme-muted mt-4 text-sm md:text-base leading-relaxed">
-            Explore our rooms, interior spaces, dining, and banquet halls—click any room or space to inspect its interior gallery and full amenities.
+            Book directly with zero portal commission—enjoy transparent rates starting at ₹1,599/night, inspect room & banquet interiors, and plan events smoothly.
           </p>
 
           <!-- Compact Booking Card -->
@@ -202,9 +200,9 @@
               <div>
                 <label class="block text-[10px] uppercase tracking-[0.18em] text-copper font-semibold mb-1">Room / Event</label>
                 <select id="booking-category" class="w-full bg-transparent border border-copper/35 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-copper">
-                  <option class="text-emeraldDeep" value="Standard Comfort Room (₹1,599/night)">Standard Comfort (₹1,599)</option>
-                  <option class="text-emeraldDeep" value="Deluxe Family Room (₹2,499/night)">Deluxe Family Room (₹2,499)</option>
-                  <option class="text-emeraldDeep" value="Royal Celebration Room (₹3,999/night)">Royal Room (₹3,999)</option>
+                  <option class="text-emeraldDeep" value="Standard Comfort Room (₹1,599/night - 20% Direct Saving)">Standard Comfort (₹1,599)</option>
+                  <option class="text-emeraldDeep" value="Deluxe Family Room (₹2,499/night - 20% Direct Saving)">Deluxe Family Room (₹2,499)</option>
+                  <option class="text-emeraldDeep" value="Royal Celebration Room (₹3,999/night - 20% Direct Saving)">Royal Room (₹3,999)</option>
                   <option class="text-emeraldDeep" value="Banquet & Marriage Hall">Banquet & Marriage Hall</option>
                 </select>
               </div>
@@ -220,7 +218,7 @@
             </div>
 
             <button onclick="sendWhatsAppBooking()" class="w-full bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition py-3 rounded-xl text-xs uppercase tracking-[0.18em] font-semibold cursor-pointer">
-              Check Direct Web Rate on WhatsApp →
+              Check Direct Rate on WhatsApp (20% Less) →
             </button>
           </div>
         </div>
@@ -235,85 +233,134 @@
             />
             <div class="absolute bottom-4 left-4 right-4 glass-emerald text-ivory rounded-2xl p-4 flex items-center justify-between">
               <div>
-                <span class="text-[10px] uppercase tracking-[0.2em] text-copper block">Web-Direct Privilege</span>
-                <span class="text-xs font-medium">Click any room below to open its full interior & details</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] text-copper block">Zero Commission Advantage</span>
+                <span class="text-xs font-medium">20% lower direct tariff than commission portals • Click any room below</span>
               </div>
-              <a href="#rooms" class="text-xs text-copper underline whitespace-nowrap ml-3">Explore Rooms ↓</a>
+              <a href="#rooms" class="text-xs text-copper underline whitespace-nowrap ml-3">Compare Rates ↓</a>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Trust & Policy Bar -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="theme-card px-4 py-3.5 rounded-xl flex items-center gap-3">
+          <span class="text-copper font-semibold text-sm">20%</span>
+          <span class="text-xs font-medium">Less Than Portal Rates</span>
+        </div>
+        <div class="theme-card px-4 py-3.5 rounded-xl flex items-center gap-3">
+          <span class="text-copper font-semibold text-sm">✓</span>
+          <span class="text-xs font-medium">Family & Couple Friendly</span>
+        </div>
+        <div class="theme-card px-4 py-3.5 rounded-xl flex items-center gap-3">
+          <span class="text-copper font-semibold text-sm">24×7</span>
+          <span class="text-xs font-medium">Power Backup & Parking</span>
+        </div>
+        <div class="theme-card px-4 py-3.5 rounded-xl flex items-center gap-3">
+          <span class="text-copper font-semibold text-sm">⚡</span>
+          <span class="text-xs font-medium">Instant Direct Confirmation</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. ROOMS & DIRECT TARIFF (Click any room to open Interior Detail Modal) -->
+  <!-- 2. ROOMS & 20% COMMISSION-LESS DIRECT RATE COMPARISON -->
   <section id="rooms" class="py-20 theme-surface border-t border-copper/15">
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
-          <p class="text-copper text-xs tracking-[0.26em] uppercase mb-2">Click Any Room to Inspect Interior</p>
-          <h2 class="font-serif text-4xl md:text-5xl">Rooms & Direct Tariff</h2>
+          <p class="text-copper text-xs tracking-[0.26em] uppercase mb-2">20% Commission Removed • Direct Tariff</p>
+          <h2 class="font-serif text-4xl md:text-5xl">Rooms & Direct Comparison</h2>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <span class="theme-card px-3.5 py-1.5 rounded-full text-xs font-medium">✓ Corporate / MR Special Tariff</span>
-          <span class="theme-card px-3.5 py-1.5 rounded-full text-xs font-medium">✓ Free Secure Parking</span>
-        </div>
+        <p class="theme-muted text-xs md:text-sm max-w-md">
+          Portal pricing includes ~20% commission markup. Book direct for our clean, lower tariff and click any room to inspect its interior.
+        </p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8">
-        <!-- Room 1: ₹1,599 -->
+        <!-- Room 1: ₹1,599 (20% less than ₹1,999) -->
         <div onclick="openSpaceModal('standard')" class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 cursor-pointer">
           <div class="aspect-[16/10] overflow-hidden relative">
             <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85" alt="Standard Comfort Room" class="w-full h-full object-cover" />
-            <span class="absolute top-3 right-3 bg-emeraldDeep/95 text-ivory text-xs font-semibold px-3.5 py-1 rounded-full">₹1,599 / night</span>
+            <span class="absolute top-3 right-3 bg-emeraldDeep/95 text-ivory text-xs font-semibold px-3.5 py-1 rounded-full">Save 20% Direct</span>
           </div>
           <div class="p-6">
-            <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">Ideal for Solo & Business Stay</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">Solo & Business Stay</span>
             <h3 class="font-serif text-2xl mt-1">Standard Comfort Room</h3>
-            <p class="theme-muted text-xs mt-2 leading-relaxed">
-              Cozy AC room with queen/king bed, clean attached washroom, 24×7 hot water, free Wi-Fi, and LED TV.
+
+            <!-- 20% Less Direct Rate Comparison -->
+            <div class="mt-3 p-3 rounded-xl theme-surface flex items-center justify-between">
+              <div>
+                <span class="text-[11px] line-through theme-muted block">Portal Rate: ₹1,999</span>
+                <span class="text-lg font-serif font-semibold text-copper">Direct: ₹1,599 / night</span>
+              </div>
+              <span class="text-[11px] font-semibold bg-emeraldDeep text-ivory px-2.5 py-1 rounded-lg">-20% (₹400 Off)</span>
+            </div>
+
+            <p class="theme-muted text-xs mt-3 leading-relaxed">
+              Clean AC room with queen/king bed, attached washroom, 24×7 hot water, free Wi-Fi, and LED TV.
             </p>
-            <div class="mt-5 flex items-center justify-between pt-3 border-t border-copper/15">
-              <span class="text-xs font-semibold text-copper">View Interior & 5 Photos →</span>
-              <span class="text-[11px] theme-muted">Tap to open</span>
+            <div class="mt-4 flex items-center justify-between pt-3 border-t border-copper/15">
+              <span class="text-xs font-semibold text-copper">Inspect Interior & 4 Photos →</span>
+              <span class="text-[11px] theme-muted">Click card</span>
             </div>
           </div>
         </div>
 
-        <!-- Room 2: Deluxe Family Room ₹2,499 -->
+        <!-- Room 2: ₹2,499 (20% less than ₹3,124) -->
         <div onclick="openSpaceModal('deluxe')" class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 cursor-pointer">
           <div class="aspect-[16/10] overflow-hidden relative">
             <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85" alt="Deluxe Family Room" class="w-full h-full object-cover" />
-            <span class="absolute top-3 right-3 bg-copper text-emeraldDeep text-xs font-semibold px-3.5 py-1 rounded-full">₹2,499 / night</span>
+            <span class="absolute top-3 right-3 bg-copper text-emeraldDeep text-xs font-semibold px-3.5 py-1 rounded-full">Most Popular • -20%</span>
           </div>
           <div class="p-6">
-            <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">Most Popular • Breakfast Included</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">Family Stay • Breakfast Included</span>
             <h3 class="font-serif text-2xl mt-1">Deluxe Family Room</h3>
-            <p class="theme-muted text-xs mt-2 leading-relaxed">
-              Spacious AC room with extra seating sofa, tea/coffee kettle, wardrobe, and complimentary morning breakfast for two.
+
+            <!-- 20% Less Direct Rate Comparison -->
+            <div class="mt-3 p-3 rounded-xl theme-surface flex items-center justify-between">
+              <div>
+                <span class="text-[11px] line-through theme-muted block">Portal Rate: ₹3,124</span>
+                <span class="text-lg font-serif font-semibold text-copper">Direct: ₹2,499 / night</span>
+              </div>
+              <span class="text-[11px] font-semibold bg-copper text-emeraldDeep px-2.5 py-1 rounded-lg">-20% (₹625 Off)</span>
+            </div>
+
+            <p class="theme-muted text-xs mt-3 leading-relaxed">
+              Spacious AC room with extra seating sofa, tea/coffee kettle, wardrobe, and complimentary breakfast.
             </p>
-            <div class="mt-5 flex items-center justify-between pt-3 border-t border-copper/15">
-              <span class="text-xs font-semibold text-copper">View Interior & 5 Photos →</span>
-              <span class="text-[11px] theme-muted">Tap to open</span>
+            <div class="mt-4 flex items-center justify-between pt-3 border-t border-copper/15">
+              <span class="text-xs font-semibold text-copper">Inspect Interior & 4 Photos →</span>
+              <span class="text-[11px] theme-muted">Click card</span>
             </div>
           </div>
         </div>
 
-        <!-- Room 3: Royal Celebration Room ₹3,999 -->
+        <!-- Room 3: ₹3,999 (20% less than ₹4,999) -->
         <div onclick="openSpaceModal('royal')" class="theme-card rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 cursor-pointer">
           <div class="aspect-[16/10] overflow-hidden relative">
             <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85" alt="Royal Celebration Room" class="w-full h-full object-cover" />
-            <span class="absolute top-3 right-3 bg-emeraldDeep/95 text-ivory text-xs font-semibold px-3.5 py-1 rounded-full">₹3,999 / night</span>
+            <span class="absolute top-3 right-3 bg-emeraldDeep/95 text-ivory text-xs font-semibold px-3.5 py-1 rounded-full">Save 20% Direct</span>
           </div>
           <div class="p-6">
             <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold">Family & Wedding Guest Room</span>
             <h3 class="font-serif text-2xl mt-1">Royal Celebration Room</h3>
-            <p class="theme-muted text-xs mt-2 leading-relaxed">
-              Extra-large corner room with lounge seating, modern bath fittings, room service, and priority check-in.
+
+            <!-- 20% Less Direct Rate Comparison -->
+            <div class="mt-3 p-3 rounded-xl theme-surface flex items-center justify-between">
+              <div>
+                <span class="text-[11px] line-through theme-muted block">Portal Rate: ₹4,999</span>
+                <span class="text-lg font-serif font-semibold text-copper">Direct: ₹3,999 / night</span>
+              </div>
+              <span class="text-[11px] font-semibold bg-emeraldDeep text-ivory px-2.5 py-1 rounded-lg">-20% (₹1,000 Off)</span>
+            </div>
+
+            <p class="theme-muted text-xs mt-3 leading-relaxed">
+              Extra-large room with lounge seating, refined bath fittings, room service, and priority check-in.
             </p>
-            <div class="mt-5 flex items-center justify-between pt-3 border-t border-copper/15">
-              <span class="text-xs font-semibold text-copper">View Interior & 5 Photos →</span>
-              <span class="text-[11px] theme-muted">Tap to open</span>
+            <div class="mt-4 flex items-center justify-between pt-3 border-t border-copper/15">
+              <span class="text-xs font-semibold text-copper">Inspect Interior & 4 Photos →</span>
+              <span class="text-[11px] theme-muted">Click card</span>
             </div>
           </div>
         </div>
@@ -321,7 +368,7 @@
     </div>
   </section>
 
-  <!-- 3. BANQUETS, DINING & STAY CALCULATOR -->
+  <!-- 3. BANQUETS, WEDDING DATE CHECKER, DINING & STAY CALCULATOR -->
   <section id="banquets" class="py-24">
     <div class="max-w-6xl mx-auto px-6">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
@@ -331,52 +378,51 @@
         </div>
 
         <div>
-          <p class="text-copper text-xs tracking-[0.26em] uppercase mb-2">Weddings, Ring Ceremonies & Meetings</p>
+          <p class="text-copper text-xs tracking-[0.26em] uppercase mb-2">Weddings, Receptions & Events</p>
           <h2 class="font-serif text-4xl md:text-5xl leading-tight">The Celestial Banquet & Lawn</h2>
           <p class="theme-muted text-sm mt-4 leading-relaxed">
-            Host weddings, receptions, birthday celebrations, and medical/corporate conferences for 50 to 400 guests—with full AC hall, custom catering, and guest room packages.
+            Host weddings, ring ceremonies, receptions, and corporate events for 50 to 400+ guests with full AC hall, custom catering, and guest room packages.
           </p>
 
-          <div class="grid grid-cols-3 gap-4 my-7">
-            <div class="theme-card p-4 rounded-xl text-center">
-              <span class="font-serif text-2xl text-copper font-semibold block">400+</span>
-              <span class="text-[11px] theme-muted uppercase tracking-wider">Guest Capacity</span>
-            </div>
-            <div class="theme-card p-4 rounded-xl text-center">
-              <span class="font-serif text-2xl text-copper font-semibold block">25+</span>
-              <span class="text-[11px] theme-muted uppercase tracking-wider">AC Rooms</span>
-            </div>
-            <div class="theme-card p-4 rounded-xl text-center">
-              <span class="font-serif text-2xl text-copper font-semibold block">24×7</span>
-              <span class="text-[11px] theme-muted uppercase tracking-wider">Power & Parking</span>
+          <!-- Wedding / Banquet Date Availability Mini-Box -->
+          <div class="mt-6 theme-card p-5 rounded-2xl">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-copper font-semibold block mb-2.5">Check Event / Wedding Date Availability</span>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input id="event-date" type="date" class="bg-transparent border border-copper/35 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-copper" />
+              <select id="event-type" class="bg-transparent border border-copper/35 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-copper">
+                <option class="text-emeraldDeep" value="Wedding / Reception">Wedding / Reception</option>
+                <option class="text-emeraldDeep" value="Engagement / Ring Ceremony">Engagement / Ring</option>
+                <option class="text-emeraldDeep" value="Birthday / Family Gathering">Birthday / Gathering</option>
+                <option class="text-emeraldDeep" value="Corporate / Medical Meet">Corporate / Meet</option>
+              </select>
+              <button onclick="checkBanquetDate()" class="bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition py-2 px-4 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer">
+                Check Date →
+              </button>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-3">
-            <button onclick="openSpaceModal('banquet')" class="bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
+          <div class="mt-5 flex flex-wrap gap-3">
+            <button onclick="openSpaceModal('banquet')" class="border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition px-6 py-3 rounded-full text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
               Inspect Banquet Interior
-            </button>
-            <button onclick="quickSelectRoom('Banquet / Marriage Hall & Bulk Room Package Inquiry')" class="border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
-              Get Event Quote
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Dining Space Card (Clickable for full interior gallery & details) -->
+      <!-- Dining Space Card -->
       <div id="dining" onclick="openSpaceModal('dining')" class="mt-20 theme-card rounded-3xl p-7 md:p-10 grid md:grid-cols-12 gap-8 items-center cursor-pointer hover:border-copper/50">
         <div class="md:col-span-7">
-          <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Dining Space • Click for Interior & Menu Details</span>
+          <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Dining Space • Click for Interior & Details</span>
           <h3 class="font-serif text-3xl md:text-4xl mt-1">Saffron & Sage Kitchen</h3>
           <p class="theme-muted text-sm mt-3 leading-relaxed">
-            Enjoy family dining, North Indian specials, and evening refreshments in a calm, well-lit dining space. Click to view dining interior angles, seating layout, and table/takeaway options.
+            Relaxed family dining, North Indian dishes, and evening refreshments in a comfortable interior. Click to view dining interior angles, seating layout, and table/takeaway options.
           </p>
           <div class="mt-5 flex flex-wrap gap-3" onclick="event.stopPropagation()">
             <button onclick="openSpaceModal('dining')" class="bg-copper text-emeraldDeep px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer">
               View Dining Interior →
             </button>
-            <button onclick="quickSelectRoom('Table Reservation at Saffron & Sage Kitchen')" class="border border-copper text-copper px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer">
-              Reserve Table
+            <button onclick="quickSelectRoom('Table / Takeaway Inquiry at Saffron & Sage Kitchen')" class="border border-copper text-copper px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.15em] font-semibold cursor-pointer">
+              Table / Takeaway
             </button>
           </div>
         </div>
@@ -389,10 +435,10 @@
       <div id="estimator" class="mt-20 theme-card rounded-3xl p-7 md:p-10 shadow-xl">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
           <div>
-            <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Instant Tariff Calculator</span>
+            <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Instant Tariff Calculator (20% Direct Saving Included)</span>
             <h3 class="font-serif text-3xl md:text-4xl mt-1">Estimate Your Stay or Event Budget</h3>
           </div>
-          <p class="theme-muted text-xs max-w-sm">Adjust rooms, nights, or catering plates to get an instant estimate and lock it on WhatsApp.</p>
+          <p class="theme-muted text-xs max-w-sm">Adjust rooms, nights, or catering plates to calculate your direct estimate and share on WhatsApp.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6 mb-8">
@@ -423,12 +469,12 @@
 
         <div class="rounded-2xl bg-emeraldDeep text-ivory p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="text-[10px] uppercase tracking-[0.2em] text-copper block">Estimated Direct Package (Zero Commission)</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-copper block">Estimated Direct Total (20% Commission Saved)</span>
             <span id="calc-total-price" class="font-serif text-3xl md:text-4xl font-semibold">₹4,998</span>
-            <span class="text-xs text-ivory/70 block mt-1">Based on Deluxe Room @ ₹2,499/night & Banquet Plate @ ₹650</span>
+            <span class="text-xs text-ivory/70 block mt-1">Based on Direct Deluxe Room @ ₹2,499/night & Event Plate @ ₹650</span>
           </div>
           <button onclick="sendCalculatedEstimate()" class="bg-copper text-emeraldDeep hover:bg-ivory transition px-6 py-3 rounded-xl text-xs uppercase tracking-[0.16em] font-semibold cursor-pointer">
-            Lock This Quote on WhatsApp →
+            Share Estimate on WhatsApp →
           </button>
         </div>
       </div>
@@ -456,33 +502,33 @@
     </div>
   </section>
 
-  <!-- 5. GOOGLE MAPS LOCATOR (Placed lower down so rooms & services come first) -->
+  <!-- 5. GOOGLE MAPS LOCATOR (Lower Section with Demo Map) -->
   <section id="location" class="py-20">
     <div class="max-w-6xl mx-auto px-6">
       <div class="grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5">
-          <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Prime Purnia Connectivity</span>
-          <h2 class="font-serif text-3xl md:text-4xl mt-1">Location & Directions</h2>
+          <span class="text-[11px] uppercase tracking-[0.24em] text-copper font-semibold">Location & Directions</span>
+          <h2 class="font-serif text-3xl md:text-4xl mt-1">Find Us on Google Maps</h2>
           <p class="theme-muted text-xs md:text-sm mt-3 leading-relaxed">
-            Conveniently located near the NH-31 corridor with quick access to Line Bazar Medical Hub (8 mins), Purnia Junction (10 mins), and Bus Stand (7 mins).
+            Demo location map centered on Purnia, Bihar. When onboarding a property, update the map query and direction link to the exact venue pin.
           </p>
 
           <div class="mt-5 theme-card p-4 rounded-xl border-l-4 border-l-copper">
-            <p class="text-xs font-semibold">Prior Reservation Recommended</p>
+            <p class="text-xs font-semibold">Direct Booking Advantage</p>
             <p class="theme-muted text-[11px] mt-1 leading-relaxed">
-              Lock your room or event slot on WhatsApp first for guaranteed room readiness and best direct tariff.
+              Reserve online first to lock the 20% commission-free direct tariff and confirm room or banquet readiness.
             </p>
             <div class="mt-3 flex flex-wrap gap-2.5">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Purnia+Bihar+NH+31"
+                href="https://www.google.com/maps/search/?api=1&query=Purnia,Bihar"
                 target="_blank"
                 rel="noopener"
                 class="bg-emeraldDeep text-ivory hover:bg-copper hover:text-emeraldDeep transition px-4 py-2 rounded-lg text-[11px] uppercase tracking-[0.14em] font-semibold"
               >
                 📍 Open Google Maps
               </a>
-              <button onclick="quickSelectRoom('Lock Web-Only Discount Rate Before Arrival')" class="border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition px-4 py-2 rounded-lg text-[11px] uppercase tracking-[0.14em] font-semibold cursor-pointer">
-                Lock Web Tariff
+              <button onclick="quickSelectRoom('Lock 20% Commission-Free Direct Tariff')" class="border border-copper text-copper hover:bg-copper hover:text-emeraldDeep transition px-4 py-2 rounded-lg text-[11px] uppercase tracking-[0.14em] font-semibold cursor-pointer">
+                Lock Direct Rate
               </button>
             </div>
           </div>
@@ -491,7 +537,7 @@
         <div class="lg:col-span-7">
           <div class="rounded-2xl overflow-hidden shadow-xl border border-copper/30 aspect-[16/10]">
             <iframe
-              title="House of Heavens Location Map"
+              title="House of Heavens Demo Map"
               src="https://www.google.com/maps?q=Purnia,Bihar&output=embed"
               class="w-full h-full border-0"
               loading="lazy"
@@ -508,24 +554,18 @@
     <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
         <h3 class="font-serif text-2xl tracking-[0.16em] uppercase text-copper">House of Heavens</h3>
-        <p class="text-xs text-ivory/75 mt-2">Near NH-31, Purnia, Bihar • 24×7 Reception & Banquet Desk</p>
+        <p class="text-xs text-ivory/75 mt-2">Boutique Stay & Grand Banquets Demo • 20% Commission-Free Direct Platform</p>
       </div>
       <div class="flex flex-wrap gap-4 text-xs uppercase tracking-[0.15em]">
         <a href="#rooms" class="hover:text-copper">Rooms (₹1,599+)</a>
         <a href="#banquets" class="hover:text-copper">Banquets & Dining</a>
         <a href="#location" class="hover:text-copper">Google Map</a>
-        <button onclick="sendWhatsAppBooking()" class="text-copper underline cursor-pointer">WhatsApp Desk</button>
+        <button onclick="quickSelectRoom('General Concierge Inquiry')" class="text-copper underline cursor-pointer">WhatsApp Desk</button>
       </div>
     </div>
   </footer>
 
-  <!-- MOBILE QUICK ACTION BAR -->
-  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden grid grid-cols-2 bg-emeraldDeep border-t border-copper/40 text-xs uppercase tracking-[0.14em] font-semibold">
-    <a href="tel:+919999999999" class="py-3.5 text-center text-ivory border-r border-copper/25">📞 Call Reception</a>
-    <button onclick="sendWhatsAppBooking()" class="py-3.5 text-center bg-copper text-emeraldDeep cursor-pointer">💬 WhatsApp Book</button>
-  </div>
-
-  <!-- ROOM / SPACE INTERIOR DETAIL MODAL (Opens when any Room, Banquet, or Dining is clicked) -->
+  <!-- ROOM / SPACE INTERIOR DETAIL MODAL -->
   <div id="space-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="theme-card rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-copper/40 my-8">
       <div class="flex items-center justify-between px-6 py-4 border-b border-copper/20">
@@ -539,17 +579,13 @@
       </div>
 
       <div class="p-6 grid md:grid-cols-12 gap-6 items-start">
-        <!-- Multi-Photo Gallery (Same aspect-[16/10] ratio as cards) -->
         <div class="md:col-span-7">
           <div class="aspect-[16/10] rounded-2xl overflow-hidden shadow-lg bg-emeraldDeep">
             <img id="modal-main-img" src="" alt="Interior View" class="w-full h-full object-cover" />
           </div>
-
-          <!-- Thumbnail Strip (Easy to edit later in SPACE_DETAILS array) -->
           <div id="modal-thumbs" class="mt-3 grid grid-cols-4 gap-2.5"></div>
         </div>
 
-        <!-- Interior Details & Facilities -->
         <div class="md:col-span-5 flex flex-col justify-between h-full">
           <div>
             <div id="modal-price" class="font-serif text-2xl text-copper font-semibold">₹1,599 / night</div>
@@ -569,18 +605,15 @@
 
   <!-- SCRIPTS -->
   <script>
-    const HOTEL_WHATSAPP = "919999999999";
+    // Placeholder WhatsApp number for demo (replace when assigning a live client number)
+    const HOTEL_WHATSAPP = "910000000000";
 
-    // =========================================================================
-    // EASY EDITABLE DATA FOR ALL ROOMS, DINING & BANQUET INTERIORS
-    // Later, simply replace any image URL or text below and commit to GitHub.
-    // =========================================================================
     const SPACE_DETAILS = {
       standard: {
-        tag: "Room Interior • Category 01",
+        tag: "Room Interior • 20% Direct Saving",
         title: "Standard Comfort Room",
-        price: "₹1,599 / night",
-        desc: "Designed for business travelers, medical representatives, and solo/couple stays with clean bedding, calm lighting, and essential comforts.",
+        price: "₹1,599 / night (vs ₹1,999 Portal)",
+        desc: "Clean, well-maintained AC room with comfortable bedding, calm lighting, and essential amenities at a 20% commission-free direct tariff.",
         photos: [
           "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
@@ -588,18 +621,18 @@
           "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
         ],
         features: [
+          "✓ 20% Commission-Free Direct Rate (₹400 Off)",
           "✓ Split AC & 24×7 Power Backup",
           "✓ Queen / King Bed with Fresh Linen",
-          "✓ Clean Attached Bath & Hot Water",
-          "✓ High-Speed Wi-Fi & Work Desk",
-          "✓ Complimentary Bottled Water & Tea Kit"
+          "✓ Attached Bath, Hot Water & High-Speed Wi-Fi",
+          "✓ Work Desk & Complimentary Water"
         ]
       },
       deluxe: {
-        tag: "Room Interior • Category 02",
+        tag: "Room Interior • 20% Direct Saving",
         title: "Deluxe Family Room",
-        price: "₹2,499 / night",
-        desc: "Spacious room tailored for families and longer stays, featuring extra seating, wardrobe space, and complimentary morning breakfast.",
+        price: "₹2,499 / night (vs ₹3,124 Portal)",
+        desc: "Spacious room crafted for families and comfortable stays, with extra seating, wardrobe storage, and complimentary morning breakfast.",
         photos: [
           "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85",
@@ -607,18 +640,18 @@
           "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85"
         ],
         features: [
-          "✓ Complimentary Breakfast for Two",
+          "✓ 20% Commission-Free Direct Rate (₹625 Off)",
+          "✓ Complimentary Breakfast Included",
           "✓ Extra Sofa / Lounge Seating Area",
-          "✓ Electric Kettle, Tea/Coffee & Wardrobe",
-          "✓ Full-Length Mirror & Warm Cove Lighting",
+          "✓ Kettle, Tea/Coffee Setup & Wardrobe",
           "✓ Priority Room Service & Parking"
         ]
       },
       royal: {
-        tag: "Room Interior • Category 03",
+        tag: "Room Interior • 20% Direct Saving",
         title: "Royal Celebration Room",
-        price: "₹3,999 / night",
-        desc: "Our largest room option with generous floor space, refined interior finishes, and comfort suited for wedding guests or VIP families.",
+        price: "₹3,999 / night (vs ₹4,999 Portal)",
+        desc: "Generous room layout with refined interior accents, lounge space, and comfort suited for family stays or wedding guests.",
         photos: [
           "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
@@ -626,18 +659,18 @@
           "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85"
         ],
         features: [
-          "✓ Extra-Spacious Corner Layout",
-          "✓ Dedicated Seating & Dressing Space",
-          "✓ Upgraded Bath Amenities & Linen",
-          "✓ Early Check-In / Late Check-Out (Subject to Availability)",
-          "✓ Direct Concierge Assistance"
+          "✓ 20% Commission-Free Direct Rate (₹1,000 Off)",
+          "✓ Extra-Spacious Room & Seating Area",
+          "✓ Upgraded Bath Fittings & Fresh Linen",
+          "✓ Flexible Check-In / Check-Out Support",
+          "✓ Dedicated Direct Desk Assistance"
         ]
       },
       banquet: {
         tag: "Events & Celebrations Interior",
         title: "The Celestial Banquet Hall",
-        price: "Custom Event Package",
-        desc: "Spacious interior setup for weddings, ring ceremonies, receptions, birthday parties, and corporate/medical gatherings up to 400+ guests.",
+        price: "Custom Event & Wedding Package",
+        desc: "Spacious event hall interior for weddings, ring ceremonies, receptions, family functions, and corporate/medical gatherings.",
         photos: [
           "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
           "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1200&q=85",
@@ -646,17 +679,17 @@
         ],
         features: [
           "✓ Capacity for 50 to 400+ Guests",
-          "✓ Flexible Stage, Dining & Buffet Layout",
-          "✓ Full Air-Conditioning & Generator Backup",
-          "✓ Custom Veg & Non-Veg Catering Options",
-          "✓ Convenient Room Block Booking for Guests"
+          "✓ Custom Stage, Dining & Buffet Setup",
+          "✓ Full Air-Conditioning & Power Backup",
+          "✓ Veg & Non-Veg Catering Packages",
+          "✓ Room Block Options for Outstation Guests"
         ]
       },
       dining: {
         tag: "Dining Space Interior",
         title: "Saffron & Sage Kitchen",
-        price: "Dine-In • Takeaway • Party Boxes",
-        desc: "Warm and inviting dining interior crafted for relaxed family meals, group dinners, and quick takeaway orders.",
+        price: "Dine-In • Takeaway • Group Boxes",
+        desc: "Calm, well-lit dining space for family meals, group dinners, and quick takeaway or event food orders.",
         photos: [
           "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85",
           "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85",
@@ -664,16 +697,15 @@
           "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85"
         ],
         features: [
-          "✓ Comfortable Table & Family Booth Seating",
+          "✓ Family & Group Table Seating",
           "✓ Freshly Prepared Meals & Beverages",
-          "✓ Fast Self-Pickup / Takeaway Counter",
-          "✓ Bulk Lunch / Dinner Boxes for Groups",
-          "✓ Clean, Hygienic Kitchen & Service"
+          "✓ Quick Takeaway / Self-Pickup Option",
+          "✓ Bulk Meal Boxes for Meetings & Events",
+          "✓ Clean Kitchen & Prompt Service"
         ]
       }
     };
 
-    // Open Interior Modal
     function openSpaceModal(key) {
       const data = SPACE_DETAILS[key];
       if (!data) return;
@@ -723,12 +755,10 @@
       document.getElementById("space-modal").classList.add("hidden");
     }
 
-    // Floating Quick Connect Toggle
     function toggleQuickHub() {
       document.getElementById("quick-hub-panel").classList.toggle("hidden");
     }
 
-    // Auto-Hide Header on Scroll Down
     let lastY = window.scrollY;
     const navEl = document.getElementById("hotel-header");
     window.addEventListener("scroll", () => {
@@ -741,7 +771,6 @@
       lastY = y;
     }, { passive: true });
 
-    // Daylight vs Evening Ambience Switch
     let isEvening = false;
     function toggleAmbience() {
       isEvening = !isEvening;
@@ -757,7 +786,6 @@
       }
     }
 
-    // 360° Interactive Viewer
     const hotelViews = {
       lobby: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=2000&q=85",
       suite: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=2000&q=85",
@@ -791,7 +819,6 @@
     }
     window.addEventListener("DOMContentLoaded", () => initHotelPano("lobby"));
 
-    // Instant Stay & Event Calculator
     function updateHotelCalc() {
       const rooms = parseInt(document.getElementById("calc-rooms").value, 10);
       const nights = parseInt(document.getElementById("calc-nights").value, 10);
@@ -810,18 +837,24 @@
       const nights = document.getElementById("calc-nights").value;
       const plates = document.getElementById("calc-plates").value;
       const total = document.getElementById("calc-total-price").textContent;
-      const msg = `Hello House of Heavens, I calculated an estimate on your website:\n• Rooms: ${rooms}\n• Nights: ${nights}\n• Event Plates: ${plates}\n• Estimated Total: ${total}\nPlease confirm availability & best direct discount.`;
+      const msg = `Hello House of Heavens, I calculated a direct estimate (20% commission-free):\n• Rooms: ${rooms}\n• Nights: ${nights}\n• Event Plates: ${plates}\n• Estimated Total: ${total}\nPlease confirm availability.`;
       window.open(`https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    // WhatsApp Booking Helpers
+    function checkBanquetDate() {
+      const dt = document.getElementById("event-date").value || "Upcoming Date";
+      const ev = document.getElementById("event-type").value;
+      const msg = `Hello House of Heavens, I would like to check banquet/event availability:\n• Event Type: ${ev}\n• Preferred Date: ${dt}`;
+      window.open(`https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
     function sendWhatsAppBooking() {
       const ci = document.getElementById("checkin-date").value || "Flexible";
       const co = document.getElementById("checkout-date").value || "Flexible";
       const cat = document.getElementById("booking-category").value;
       const guests = document.getElementById("guest-count").value;
 
-      const msg = `Hello House of Heavens, I want to check direct booking availability:\n• Category: ${cat}\n• Check-in: ${ci}\n• Check-out: ${co}\n• Guests: ${guests}`;
+      const msg = `Hello House of Heavens, I want to check direct booking availability (20% commission-free):\n• Category: ${cat}\n• Check-in: ${ci}\n• Check-out: ${co}\n• Guests: ${guests}`;
       window.open(`https://wa.me/${HOTEL_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
